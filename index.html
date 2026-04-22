@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explainable AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="upload-section" id="uploadSection">
+      <div class="upload-card fade-in">
+        <p class="eyebrow">Phase 1</p>
+        <h1>Explainable AI Assistant for Your Data</h1>
+        <p class="subtitle">Upload a CSV or XLSX dataset to preview it inside the dashboard.</p>
+
+        <div class="input-group">
+          <label for="datasetFile" class="input-label">Choose dataset file</label>
+          <input type="file" id="datasetFile" accept=".csv,.xlsx">
+        </div>
+
+        <button id="uploadButton" class="primary-button">Upload Dataset</button>
+
+        <div class="progress-wrapper hidden" id="progressWrapper">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill">0%</div>
+          </div>
+        </div>
+
+        <p class="message-area" id="messageArea"></p>
+      </div>
+    </section>
+
+    <section class="dashboard-section hidden" id="dashboardSection">
+      <div class="dashboard-header fade-up">
+        <div>
+          <p class="eyebrow">Dataset Dashboard</p>
+          <h2>Preview Your Uploaded Data</h2>
+          <p class="dataset-info" id="datasetInfo">768 rows, 9 columns</p>
+          <p class="dashboard-intro">A quick AI-powered preview highlights likely patterns while leaving the deeper reasoning for the assistant.</p>
+        </div>
+        <button class="secondary-button" id="ctaButton">Ask anything about your dataset</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="dashboard-card dashboard-card--highlight fade-up">
+          <div class="card-header">
+            <h3>Dataset Info</h3>
+            <span class="pill">Overview</span>
+          </div>
+          <p class="info-text">768 rows, 9 columns</p>
+          <p class="info-note">Your uploaded diabetes dataset is ready for preview, quick pattern scanning, and deeper exploration through the AI assistant.</p>
+        </article>
+
+        <article class="dashboard-card fade-up">
+          <div class="card-header">
+            <h3>Dataset Preview</h3>
+            <span class="pill">Sample Rows</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pregnancies</th>
+                  <th>Glucose</th>
+                  <th>BloodPressure</th>
+                  <th>SkinThickness</th>
+                  <th>Insulin</th>
+                  <th>BMI</th>
+                  <th>DiabetesPedigreeFunction</th>
+                  <th>Age</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>6</td>
+                  <td>148</td>
+                  <td>72</td>
+                  <td>35</td>
+                  <td>0</td>
+                  <td>33.6</td>
+                  <td>0.627</td>
+                  <td>50</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>85</td>
+                  <td>66</td>
+                  <td>29</td>
+                  <td>0</td>
+                  <td>26.6</td>
+                  <td>0.351</td>
+                  <td>31</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>183</td>
+                  <td>64</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>23.3</td>
+                  <td>0.672</td>
+                  <td>32</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>89</td>
+                  <td>66</td>
+                  <td>23</td>
+                  <td>94</td>
+                  <td>28.1</td>
+                  <td>0.167</td>
+                  <td>21</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>0</td>
+                  <td>137</td>
+                  <td>40</td>
+                  <td>35</td>
+                  <td>168</td>
+                  <td>43.1</td>
+                  <td>2.288</td>
+                  <td>33</td>
+                  <td>1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="dashboard-card dashboard-card--accent fade-up">
+          <div class="card-header">
+            <h3>📊 Quick Insights</h3>
+            <span class="pill">High Signal</span>
+          </div>
+          <ul class="insight-list">
+            <li>Glucose and BMI show strong influence on outcomes</li>
+            <li>Around 30–40% of entries indicate diabetes</li>
+            <li>Age shows moderate impact on predictions</li>
+          </ul>
+          <p class="locked-note">🔒 Detailed explanation available in AI assistant</p>
+        </article>
+
+        <article class="dashboard-card fade-up">
+          <div class="card-header">
+            <h3>🤖 AI Observations</h3>
+            <span class="pill">Curiosity</span>
+          </div>
+          <ul class="observation-list">
+            <li>Certain health factors consistently affect predictions</li>
+            <li>Some combinations of features lead to higher risk</li>
+            <li>Patterns vary across different age groups</li>
+          </ul>
+        </article>
+
+        <article class="dashboard-card fade-up">
+          <div class="card-header">
+            <h3>Data Quality</h3>
+            <span class="pill">Status</span>
+          </div>
+          <div class="quality-badge">Data quality: Good</div>
+          <p class="info-note">Dataset is clean with minimal missing values.</p>
+        </article>
+
+        <article class="dashboard-card fade-up">
+          <div class="card-header">
+            <h3>Important Columns Identified</h3>
+            <span class="pill">Key Drivers</span>
+          </div>
+          <div class="column-tags">
+            <span class="column-tag">Glucose</span>
+            <span class="column-tag">BMI</span>
+            <span class="column-tag">Age</span>
+            <span class="column-tag">Outcome</span>
+          </div>
+        </article>
+
+        <article class="dashboard-card fade-up">
+          <div class="card-header">
+            <h3>Suggested Questions</h3>
+            <span class="pill">Explore</span>
+          </div>
+
+          <div class="question-list">
+            <button class="question-button">What factors affect diabetes?</button>
+            <button class="question-button">Why is a person diabetic?</button>
+            <button class="question-button">How to reduce risk?</button>
+          </div>
+        </article>
+
+        <article class="dashboard-card curiosity-card fade-up">
+          <div class="card-header">
+            <h3>Want to understand why these patterns occur?</h3>
+            <span class="pill">Next Step</span>
+          </div>
+          <p class="curiosity-text">Open the assistant to move from surface-level signals into personalized explanations, feature relationships, and deeper reasoning.</p>
+          <button class="primary-button curiosity-button" id="curiosityButton">Ask about your dataset</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dataset AI Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <main class="app-shell">
+    <section id="landingStage" class="stage stage--active">
+      <div class="landing-card">
+        <p class="eyebrow">Premium Data Intelligence</p>
+        <h1>Understand Your Data with AI</h1>
+        <p class="subtitle">Upload any CSV and move from raw rows to instant insights, explanations, and guided analysis.</p>
+        <button id="goToUploadButton" class="btn btn--primary btn--xl">Upload Dataset</button>
+      </div>
+    </section>
+
+    <section id="uploadStage" class="stage">
+      <div class="upload-layout">
+        <div class="stage-header">
+          <p class="eyebrow">Step 1</p>
+          <h2>Upload Your Dataset</h2>
+          <p>Drag and drop a CSV file or browse manually.</p>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload dataset">
+          <input type="file" id="datasetFile" accept=".csv" hidden>
+          <div class="dropzone-inner">
+            <div id="uploadIcon" class="upload-icon">+</div>
+            <h3>Drop CSV Here</h3>
+            <p>or click to browse your files</p>
+            <button id="browseButton" class="btn btn--ghost" type="button">Choose File</button>
+            <p id="selectedFileText" class="selected-file">No file selected</p>
+          </div>
+        </div>
+
+        <div id="progressWrapper" class="progress-wrapper hidden">
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill">0%</div>
+          </div>
+        </div>
+        <p id="messageArea" class="message-area"></p>
+      </div>
+    </section>
+
+    <section id="previewStage" class="stage">
+      <div class="preview-header">
+        <div>
+          <h2>Dataset Preview</h2>
+          <p id="previewIntro">Understand your dataset at a glance before entering the AI workspace.</p>
+        </div>
+        <button id="startAnalysisButton" class="btn btn--primary btn--cta">Generate AI Insights</button>
+      </div>
+
+      <div class="preview-dashboard">
+        <article class="card preview-summary-card">
+          <p class="eyebrow">AI Summary</p>
+          <p id="aiSummaryText" class="ai-summary-text">Upload a dataset to generate an intelligent summary.</p>
+        </article>
+
+        <article class="card preview-stats-card">
+          <div class="compact-stat"><span>Rows</span><strong id="rowsValue">-</strong></div>
+          <div class="compact-stat"><span>Columns</span><strong id="columnsValue">-</strong></div>
+          <div class="compact-stat"><span>Target</span><strong id="targetValue">-</strong></div>
+        </article>
+
+        <article class="card preview-chart-card feature">
+          <div class="card-head"><h3>Feature Importance</h3></div>
+          <canvas id="previewFeatureChart" height="130"></canvas>
+        </article>
+
+        <article class="card preview-chart-card outcome">
+          <div class="card-head"><h3>Outcome Distribution</h3></div>
+          <canvas id="previewOutcomeChart" height="130"></canvas>
+        </article>
+
+        <article class="card preview-columns-card">
+          <div class="card-head"><h3>Column Intelligence</h3></div>
+          <div id="columnIntelligence" class="column-intelligence-list"></div>
+        </article>
+
+        <article class="card preview-health-card">
+          <div class="card-head"><h3>Data Health Check</h3></div>
+          <ul id="dataHealthList" class="health-list"></ul>
+        </article>
+
+        <article class="card preview-table-card">
+          <div class="card-head"><h3>Table Preview</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead id="previewTableHead">
+                <tr><th>Upload to view columns</th></tr>
+              </thead>
+              <tbody id="previewTableBody">
+                <tr><td>Upload a CSV to see preview data</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card preview-highlights-card">
+          <div class="card-head"><h3>Key Highlights</h3></div>
+          <div id="highlightsStrip" class="highlights-strip"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="workspaceStage" class="workspace">
+      <aside class="panel panel--left">
+        <div class="panel-head">
+          <p class="eyebrow">Dataset</p>
+          <h3>Context</h3>
+        </div>
+        <div class="panel-block">
+          <p class="label">Shape</p>
+          <p id="workspaceShape" class="value">-</p>
+        </div>
+        <div class="panel-block">
+          <p class="label">Target</p>
+          <p id="workspaceTarget" class="value">-</p>
+        </div>
+        <div class="panel-block">
+          <p class="label">Columns</p>
+          <div id="workspaceColumns" class="column-list"></div>
+        </div>
+      </aside>
+
+      <section class="panel panel--chat">
+        <div class="panel-head">
+          <p class="eyebrow">AI Workspace</p>
+          <h3>Chat with Your Data</h3>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div id="suggestedQuestions" class="suggested-questions hidden">
+          <button class="suggestion-pill">Summarize dataset</button>
+          <button class="suggestion-pill">Key patterns</button>
+          <button class="suggestion-pill">Important features</button>
+        </div>
+
+        <form id="chatForm" class="chat-input">
+          <input id="chatInput" type="text" placeholder="Ask a question about your dataset...">
+          <button id="sendButton" type="submit" class="btn btn--primary">Send</button>
+        </form>
+      </section>
+
+      <aside class="panel panel--right">
+        <div class="panel-head">
+          <p class="eyebrow">Insights</p>
+          <h3>Live Signals</h3>
+        </div>
+        <article class="insight-card">
+          <h4>Feature Importance</h4>
+          <canvas id="featureChart" height="220"></canvas>
+        </article>
+        <article class="insight-card">
+          <h4>Highlights</h4>
+          <ul id="highlightsList" class="highlights-list"></ul>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
